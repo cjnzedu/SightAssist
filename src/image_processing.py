@@ -1,33 +1,54 @@
 import cv2
 import numpy as np
 
-img = cv2.imread("astronaut.jpg")
+def load_image(path):
+	image = cv2.imread(path)
+	if image is None:
+		raise ValueError("Could not load Image")
+	return image
 
-print(f"Data Type {img.dtype}")
-print(f"Shape {img.shape}")
+def get_image_info(image):
+    if image is None:
+        raise ValueError("Invalid Image: Expected valid image")
 
-height, width, channels = img.shape
-print(f"Height {height} pixels")
-print(f"Width {width} pixels")
+    if image.ndim == 2:
+        height, width = image.shape
+        channels = 1
+    elif image.ndim == 3:
+        height, width, channels = image.shape
+    else:
+        raise ValueError(f"Unsupported image dimensions: {image.ndim}D")
+    
+    return {
+        "height": height,
+        "width": width,
+        "channels": channels,
+        "Data Type": image.dtype
+    }
 
-resized_img = cv2.resize(img, None, fx=0.5, fy=0.5) 
-cv2.imshow("Resized Image", resized_img)
-img_grey = cv2.imread("astronaut.jpg", 0)
-cv2.imshow("window", img_grey)
-cv2.waitKey(0)
-cv2.destroyAllWindows()
-cropped_height = height - (height * 0.25)
-cropped_width = width - (width * 0.25)
+def preprocess_image(image):
+    image = cv2.resize(image, (224, 224))
+    rgb_image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    result = rgb_image.astype(np.float32) / 255.0
+    return result
 
-cropped_region = img_grey[(height * 0.25): cropped_height, (width * 0.25): cropped_width]
-cv2.imshow("window2", cropped_region)
-cv2.waitKey(0)
-cv2.destroyAllWindows()
-cv2.imwrite("C:/Users/cjnze/projects/SightAssist/data/images/cropped_astronaut.jpg", cropped_region)
+def analyze_brightness(image):
+    if image.ndim == 3:
+        image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    img_mean = np.mean(image)
+    img_min = np.min(image)
+    img_max = np.max(image)
+    img_std = np.std(image)
 
-img_copy = img.copy()
-print(img_copy[0, 0])
+    return {
+        "Mean": img_mean,
+        "Minimum": img_min,
+        "Maximum":img_max,
+        "Standard Deviation": img_std
+    }
 
-print(f"Average Intensity {np.mean(img_grey):.2f}")
-print(f"Min value {np.min(img_grey)}")
-print(f"Max value {np.max(img_grey)}")
+def display_image(image):
+    cv2.imshow("window1", image)
+    cv2.waitKey(0) # how long u want the image open. if set to 0, will be up indefinitely until a key is pressed
+    cv2.destroyWindow("window1")
+
