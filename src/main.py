@@ -11,7 +11,8 @@ def main():
 
         img = image_processing.load_image(image_path)
         print(f"Info {name}: {image_processing.get_image_info(img)}")
-        print(f"Processed {name}: {image_processing.preprocess_image(img)}")
+        processed = image_processing.preprocess_image(img)
+        print(processed.shape, processed.dtype, processed.min(), processed.max())
         print(f"Image {name}: {image_processing.analyze_brightness(img)}")
         image_processing.display_image(img)
 
