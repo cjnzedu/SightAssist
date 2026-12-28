@@ -4,7 +4,7 @@ SightAssist is a computer vision accessibility project designed to help individu
 
 ## Motivation
 
-Inspired by my experiences growing up with a visually impaired father, I wanted to explore how artificial intelligence and computer vision could improve accessibility and support greater independence.
+Inspired by my experiences growing up around those who were visually impaired, I wanted to explore how artificial intelligence and computer vision could improve accessibility and support greater independence.
 
 Through this project, I aim to develop a practical accessibility tool while strengthening my understanding of computer vision, machine learning, and software engineering.
 
@@ -45,7 +45,8 @@ SightAssist/
 ├── notebooks/
 ├── src/
 │   ├── image_processing.py
-│   └── main.py
+│   ├── main.py
+│   └── camera.py
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -89,6 +90,7 @@ pip install -r requirements.txt
 ```bash
 python src/main.py
 ```
+
 To launch the live webcam with low-light detection:
 
 ```bash
