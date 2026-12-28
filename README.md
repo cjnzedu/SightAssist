@@ -18,6 +18,14 @@ Through this project, I aim to develop a practical accessibility tool while stre
 - Image visualization using OpenCV
 - Cross-platform file path handling
 
+### v0.2 — Real-Time Camera Processing
+
+- Real-time webcam capture and frame processing
+- Non-blocking brightness analysis at one-second intervals
+- Experimental threshold-based low-light detection
+- Dynamic, color-coded lighting status overlay
+- Modular camera processing and resource management
+
 ## Technologies
 
 - **Python** — Core programming language
@@ -81,5 +89,10 @@ pip install -r requirements.txt
 ```bash
 python src/main.py
 ```
+To launch the live webcam with low-light detection:
 
-The program processes sample images, displays image information and brightness statistics, and opens each image
+```bash
+python src/camera.py
+```
+
+Press `q` to exit the webcam window.

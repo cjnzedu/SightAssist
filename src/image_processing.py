@@ -35,10 +35,10 @@ def preprocess_image(image):
 def analyze_brightness(image):
     if image.ndim == 3:
         image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-    img_mean = np.mean(image)
+    img_mean = np.round(np.mean(image), 2)
     img_min = np.min(image)
     img_max = np.max(image)
-    img_std = np.std(image)
+    img_std = np.round(np.std(image), 3)
 
     return {
         "Mean": img_mean,
