@@ -26,6 +26,16 @@ Through this project, I aim to develop a practical accessibility tool while stre
 - Dynamic, color-coded lighting status overlay
 - Modular camera processing and resource management
 
+### v0.3 — PyTorch Integration
+
+- Integrated PyTorch into the existing computer vision pipeline.
+- Implemented NumPy-to-tensor conversion for preprocessed images.
+- Converted image dimensions from channels-last (HWC) to
+  channels-first (CHW) format.
+- Added batch dimension support for neural network inputs.
+- Verified tensor shape, data type, and normalized pixel values.
+- Established the foundation for future deep learning model integration.
+
 ## Technologies
 
 - **Python** — Core programming language
@@ -33,6 +43,9 @@ Through this project, I aim to develop a practical accessibility tool while stre
 - **NumPy** — Numerical operations and statistical analysis
 - **Matplotlib** — Data and image visualization
 - **Git & GitHub** — Version control
+- **PyTorch** — Tensor processing and deep learning
+- **Torchvision** — Computer vision datasets, transformations,
+  and future model integration
 
 ## Project Structure
 
@@ -44,9 +57,10 @@ SightAssist/
 │   └── opencv_basics.py
 ├── notebooks/
 ├── src/
+│   ├── camera.py
 │   ├── image_processing.py
-│   ├── main.py
-│   └── camera.py
+│   ├── tensor_processing.py
+│   └── main.py
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -84,6 +98,17 @@ source .venv/bin/activate
 ```bash
 pip install -r requirements.txt
 ```
+Install the CPU version of PyTorch and torchvision:
+
+```bash
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+```
+
+Install the remaining project dependencies:
+
+```bash
+pip install -r requirements.txt
+```
 
 ### 4. Run the application
 
@@ -96,5 +121,10 @@ To launch the live webcam with low-light detection:
 ```bash
 python src/camera.py
 ```
-
 Press `q` to exit the webcam window.
+
+To test the PyTorch image-to-tensor pipeline:
+
+```bash
+python src/tensor_processing.py
+```
